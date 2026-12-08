@@ -1,0 +1,57 @@
+{
+  "name": "@palmieri/delo",
+  "version": "0.1.7",
+  "description": "Tasks, notes and boards in your terminal: due dates, tags, filters and an interactive mode",
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "bin": {
+    "delo": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build"
+  },
+  "keywords": [
+    "todo",
+    "tasks",
+    "notes",
+    "board",
+    "cli",
+    "terminal",
+    "productivity"
+  ],
+  "author": "Oleg Palmieri",
+  "license": "UNLICENSED",
+  "homepage": "https://github.com/plmr-tech/delo#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/plmr-tech/delo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/plmr-tech/delo/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "commander": "^15.1.0",
+    "picocolors": "^1.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
